@@ -1,8 +1,9 @@
 """The lab as a ROS 2 package: `colcon build --symlink-install`, then `ros2 launch ohm_polygon_map …`.
 
 `student/` is installed into lib/: the node as an executable (`ros2 run ohm_polygon_map
-polygon_map_node.py`), `line_fitting.py` and `circle_fitting.py` next to it. With --symlink-install they
-are symlinks to the files a group edits.
+polygon_map_node.py`), `line_fitting.py` and `circle_fitting.py` next to it, check.py (`ros2 run
+ohm_polygon_map check.py 1`: the tests of stage 1). With --symlink-install they are symlinks to the files a
+group edits.
 """
 from glob import glob
 import os
@@ -26,7 +27,7 @@ setup(
         (os.path.join("share", PACKAGE, "config"), glob("config/*.json")),
         (os.path.join("share", PACKAGE, "worlds"), glob("worlds/*.txt")),
         (os.path.join("share", PACKAGE, "rviz"), glob("rviz/*.rviz")),
-        (os.path.join("lib", PACKAGE), glob("student/*.py")),
+        (os.path.join("lib", PACKAGE), glob("student/*.py") + ["check.py"]),
     ],
     install_requires=["setuptools"],
     zip_safe=True,

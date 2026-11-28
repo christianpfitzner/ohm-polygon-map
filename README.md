@@ -39,5 +39,6 @@ Your code: `student/line_fitting.py`, `student/circle_fitting.py`. Launch argume
 ## Tests
 
 ```bash
-python3 -m pytest test -q -k stage1
+python3 check.py 1                   # stage 1; 1.2 one block, nothing all; in the folder ohm_polygon_map
+ros2 run ohm_polygon_map check.py 1  # the same from any folder
 ```

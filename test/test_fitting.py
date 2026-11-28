@@ -1,8 +1,8 @@
 """Self check of `student/line_fitting.py` and `student/circle_fitting.py`, one group of tests per stage, on made-up points — no ROS needed.
 
-    python3 -m pytest test/test_fitting.py -q              all stages
-    python3 -m pytest test/test_fitting.py -q -k stage1    one stage
-    python3 -m pytest test/test_fitting.py -q -k extra     the extra task Z.1
+    python3 check.py           all stages
+    python3 check.py 1         one stage (its tests are called test_stage1_...)
+    python3 check.py Z.1       the extra task
 """
 import math
 import os

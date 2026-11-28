@@ -204,10 +204,17 @@ ros2 run ohm_polygon_map polygon_map_node.py --ros-args -p stage:=1
 Every 2\,s it takes the newest scan and prints what it found. If a function is not written yet, the node
 stops with \thema{NotImplementedError: STUDENT 1.1}. That block is the next one to write.
 
-\paragraph{Self check.} The tests try your functions on made-up points, one stage at a time:
+\paragraph{Self check.} The tests try your functions on made-up points, one stage at a time. In the folder
+\datei{ohm\_polygon\_map}:
 \begin{lstlisting}
-python3 -m pytest test/test_fitting.py -q -k stage1
+python3 check.py 1
 \end{lstlisting}
+The same from any folder:
+\begin{lstlisting}
+ros2 run ohm_polygon_map check.py 1
+\end{lstlisting}
+\thema{check.py 1} lists every block of stage 1 as \emph{empty}, \emph{fails} or \emph{passes}, \thema{check.py
+1.2} runs the tests of stage 1 and shows what went wrong, \thema{check.py} alone every stage of the lab.
 
 \paragraph{Three terminals.} All of them in the workspace, sourced.
 \begin{center}\small
@@ -349,7 +356,7 @@ uses \(w = 0.3\) and \(p = 0.99\).
 \expected[]{stage1}
 
 \begin{checkpoint}
-\thema{pytest -k stage1} passes. In RViz the red line lies on a wall.
+\thema{python3 check.py 1} passes. In RViz the red line lies on a wall.
 \end{checkpoint}
 
 \newpage
@@ -379,7 +386,7 @@ The line \(y = \tilde m x + \tilde t\) that minimises the squared error in \(y\)
 \(\overline{\hat x}\), \(\overline{\hat y}\) are already computed.
 \end{todo}
 
-\thema{pytest -k stage2} also tries the exercise of the script: the points \((0, 1.1)\), \((1, 2.9)\),
+\thema{python3 check.py 2} also tries the exercise of the script: the points \((0, 1.1)\), \((1, 2.9)\),
 \((2, 5.2)\), \((3, 6.8)\) give \(\tilde m = 1.94\) and \(\tilde t = 1.09\).
 
 The node fits your line to the inliers of the RANSAC line and then takes the inliers of the new line.
@@ -392,7 +399,7 @@ Run it with \thema{stage:=2}: grey is the RANSAC line, red the least-squares lin
 \expected[]{stage2}
 
 \begin{checkpoint}
-\thema{pytest -k stage2} passes. The least-squares line is steadier from scan to scan than the RANSAC line.
+\thema{python3 check.py 2} passes. The least-squares line is steadier from scan to scan than the RANSAC line.
 \end{checkpoint}
 
 \newpage
@@ -446,7 +453,7 @@ round & wall & \(N\) & \(n\) & \(w = n/N\) & \(k\) \\
 \expected[]{stage3}
 
 \begin{checkpoint}
-\thema{pytest -k stage3} passes. Four walls in four colours, about 20 points left over.
+\thema{python3 check.py 3} passes. Four walls in four colours, about 20 points left over.
 \end{checkpoint}
 
 \newpage
@@ -495,7 +502,7 @@ angle at its first corner & & & & \\
 \expected[]{stage4}
 
 \begin{checkpoint}
-\thema{pytest -k stage4} passes. The sides are \(9\) and \(6\,\mathrm{m}\) within a few centimetres, the
+\thema{python3 check.py 4} passes. The sides are \(9\) and \(6\,\mathrm{m}\) within a few centimetres, the
 angles \(90^\circ\) within a few tenths of a degree.
 \end{checkpoint}
 
@@ -578,7 +585,7 @@ Run the node with \thema{stage:=5}. The node uses \(w = 0.5\), so \(k = 35\).
 \expected[]{stage5}
 
 \begin{checkpoint}
-\thema{pytest -k stage5} passes. A red circle lies on the object, the radius is \(0.8\,\mathrm{m}\) within a
+\thema{python3 check.py 5} passes. A red circle lies on the object, the radius is \(0.8\,\mathrm{m}\) within a
 few centimetres.
 \end{checkpoint}
 
@@ -610,7 +617,7 @@ If \(r\) comes out negative, add \(\pi\) to \(\alpha\) and flip the sign of \(r\
 
 \begin{todo}{Z.1}
 \thema{fit\_line\_hesse(points)} in \datei{line\_fitting.py}: \(q_x, q_y, q_{xy}\) with (2.25), then \(\alpha\)
-and \(r\) with (2.29). The means and the sign of \(r\) are already handled. Test with \thema{pytest -k extra}, then run the node
+and \(r\) with (2.29). The means and the sign of \(r\) are already handled. Test with \thema{python3 check.py Z.1}, then run the node
 with \thema{-p stage:=4 -p hesse:=true}: tasks 3 and 4 now use your function instead of \thema{fit\_line}.
 \end{todo}
 

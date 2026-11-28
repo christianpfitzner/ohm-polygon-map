@@ -205,3 +205,12 @@ def test_the_rviz_pictures_of_the_handout_are_what_the_node_draws(tmp_path, monk
     for name in sorted(os.listdir(tmp_path)):
         with open(os.path.join(ROOT, "docs", "figures", name), encoding="utf-8") as handle:
             assert handle.read() == (tmp_path / name).read_text(), f"{name}: python3 tools/make_rviz_figures.py"
+
+
+def test_check_finds_the_lab_and_lists_every_block(capsys):
+    check = load("check.py")
+    assert check.find_root() == ROOT
+    assert check.main([]) == 0
+    out = capsys.readouterr().out
+    for block in ("0.1", "1.1", "2.1", "5.1", "Z.1", "task 1", "task 5"):
+        assert f"\n{block} " in out, block
