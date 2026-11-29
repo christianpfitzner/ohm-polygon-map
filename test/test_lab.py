@@ -9,6 +9,7 @@ import io
 import math
 import os
 import random
+import re
 import subprocess
 import sys
 
@@ -42,6 +43,14 @@ def hall(config="box.json"):
     return worlds.apply_config(worlds.load_world(paths.lab_file("worlds", "box.txt"), cfg=cfg), cfg), cfg
 
 
+def all_blocks_or_skip():
+    """The whole pipeline needs every STUDENT block of line_fitting.py and circle_fitting.py."""
+    for module in (F, C):
+        with open(module.__file__, encoding="utf-8") as handle:
+            if re.search(r'^\s*raise NotImplementedError\("STUDENT', handle.read(), re.M):
+                pytest.skip("the pipeline needs every STUDENT block, some are not written yet")
+
+
 def to_laser(pose, x, y):
     c, s = math.cos(pose.theta), math.sin(pose.theta)
     return c * (x - pose.x) + s * (y - pose.y), -s * (x - pose.x) + c * (y - pose.y)
@@ -56,6 +65,7 @@ def test_the_hall_is_9_by_6_metres_inside_with_one_circle_and_a_slanted_start():
 
 @pytest.mark.parametrize("seed", [1, 2, 3])
 def test_the_pipeline_maps_the_room_from_one_scan(seed):
+    all_blocks_or_skip()
     world, cfg = hall()
     pose = world.spawn_pose(0)
     lidar = sensors.Lidar(world, sensors.Noise(seed), cfg["lidar"])
@@ -96,6 +106,7 @@ def test_the_keys_do_not_move_the_robot():
 
 
 def test_straight_start_breaks_y_equals_mx_plus_t_and_not_hesse():
+    all_blocks_or_skip()
     world, cfg = hall("box_straight.json")
     pose = world.spawn_pose(0)
     assert pose.theta == 0.0
@@ -151,7 +162,7 @@ def test_the_node_is_executable_and_compiles():
 
 
 def test_launch_file_starts_the_simulator_only():
-    pytest.importorskip("launch")
+    pytest.importorskip("launch_ros")            # not "launch": that is also the folder launch/ of the lab
     description = load("launch/box.launch.py").generate_launch_description()
     args = {a.name for a in description.entities if hasattr(a, "default_value")}
     assert args == {"robot", "start", "rviz", "headless", "seconds"}
@@ -165,6 +176,7 @@ def test_the_rviz_template_names_the_robot_in_every_topic():
 
 
 def test_straight_start_maps_the_room_with_the_hesse_pipeline():
+    all_blocks_or_skip()
     world, cfg = hall("box_straight.json")
     pose = world.spawn_pose(0)
     scan = sensors.Lidar(world, sensors.Noise(1), cfg["lidar"]).scan(pose)

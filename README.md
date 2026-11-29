@@ -42,3 +42,5 @@ Your code: `student/line_fitting.py`, `student/circle_fitting.py`. Launch argume
 python3 check.py 1                   # stage 1; 1.2 one block, nothing all; in the folder ohm_polygon_map
 ros2 run ohm_polygon_map check.py 1  # the same from any folder
 ```
+
+On GitHub every push runs these checks too: tab *Actions*, the run, its summary (in a fork switch Actions on there once).
