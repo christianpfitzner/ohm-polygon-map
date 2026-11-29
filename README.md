@@ -3,6 +3,7 @@
 Lab *Polygon map* for the simulator [ir-mecanum-lab](https://github.com/christianpfitzner/ir-mecanum-lab):
 four walls, four corners and one circle from a single laser scan, with least squares and RANSAC.
 Handout: [docs/polygon_map.pdf](docs/polygon_map.pdf), the same text in the [wiki](https://github.com/christianpfitzner/ohm-polygon-map/wiki).
+Questions: [Discussions](https://github.com/christianpfitzner/ohm-polygon-map/discussions), category *Q&A*.
 
 ## Install
 
