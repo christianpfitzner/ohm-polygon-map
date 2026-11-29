@@ -2,14 +2,14 @@
 
 Lab *Polygon map* for the simulator [ir-mecanum-lab](https://github.com/christianpfitzner/ir-mecanum-lab):
 four walls, four corners and one circle from a single laser scan, with least squares and RANSAC.
-Handout: `docs/polygon_map.pdf` (`make` in `docs/`).
+Handout: [docs/polygon_map.pdf](docs/polygon_map.pdf), the same text in the [wiki](https://github.com/christianpfitzner/ohm-polygon-map/wiki).
 
 ## Install
 
 ```bash
 cd ~/ros2_ws/src
-git clone git@github.com:christianpfitzner/ir-mecanum-lab.git
-git clone git@github.com:christianpfitzner/ohm-polygon-map.git
+git clone https://github.com/christianpfitzner/ir-mecanum-lab.git
+git clone https://github.com/christianpfitzner/ohm-polygon-map.git
 cd ~/ros2_ws
 colcon build --symlink-install --packages-select mecanum_lab_interfaces mecanum_lab ohm_polygon_map
 source install/setup.bash
