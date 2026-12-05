@@ -232,8 +232,9 @@ draws, not the walls of the hall. The numbers change a little from scan to scan.
 \begin{lstlisting}
 python3 hint.py 1.3
 \end{lstlisting}
-\thema{python3 hint.py} alone shows the hints you have opened. A new hint opens only after you have
-tried the block yourself, and not within 5 minutes of the one before.
+\thema{python3 hint.py} alone shows the hints you have opened. The first hint of a block
+opens at once, the next one only after a try of your own (the \thema{raise} line is gone) and five minutes
+after the previous one.
 
 \begin{figure}[!hb]
   \centering
